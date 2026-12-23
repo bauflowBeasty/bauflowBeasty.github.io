@@ -39,7 +39,25 @@
       "contact.send": "Send message",
       "contact.sending": "Sending…",
       "contact.sent": "Sent. You’ll get a reply by email.",
-      "contact.error": "Something went wrong. Please try again in a minute."
+      "contact.error": "Something went wrong. Please try again in a minute.",
+      "nav.projects": "Projects",
+      "search.open": "Search",
+      "search.close": "Close search",
+      "catalog.all": "All",
+      "catalog.filterLabel": "Filter by platform",
+      "catalog.others": "Other projects",
+      "featured.new": "New",
+      "where.heading": "Where to get it",
+      "widget.show": "Show {store} widget",
+      "widget.notice": "Loads content from {store}, which may set cookies.",
+      "widget.remember": "Remember my choice",
+      "widget.revoke": "Stop loading store widgets automatically",
+      "code.copy": "Copy",
+      "code.copied": "Copied!",
+      "docs.projectSwitch": "Switch project",
+      "ecosystem.includes": "includes",
+      "ecosystem.optional": "optional",
+      "project.screenshots": "Screenshots"
     },
     "es": {
       "skipToContent": "Saltar al contenido",
@@ -80,7 +98,25 @@
       "contact.send": "Enviar mensaje",
       "contact.sending": "Enviando…",
       "contact.sent": "Enviado. Recibirás respuesta por correo.",
-      "contact.error": "Algo falló. Inténtalo de nuevo en un minuto."
+      "contact.error": "Algo falló. Inténtalo de nuevo en un minuto.",
+      "nav.projects": "Proyectos",
+      "search.open": "Buscar",
+      "search.close": "Cerrar búsqueda",
+      "catalog.all": "Todo",
+      "catalog.filterLabel": "Filtrar por plataforma",
+      "catalog.others": "Otros proyectos",
+      "featured.new": "Nuevo",
+      "where.heading": "Dónde conseguirlo",
+      "widget.show": "Mostrar widget de {store}",
+      "widget.notice": "Carga contenido de {store}, que puede usar cookies.",
+      "widget.remember": "Recordar mi elección",
+      "widget.revoke": "Dejar de cargar los widgets automáticamente",
+      "code.copy": "Copiar",
+      "code.copied": "¡Copiado!",
+      "docs.projectSwitch": "Cambiar de proyecto",
+      "ecosystem.includes": "incluye",
+      "ecosystem.optional": "opcional",
+      "project.screenshots": "Capturas"
     }
   },
   "products": {
@@ -128,7 +164,21 @@
         "Unity Asset Store",
         "itch.io"
       ]
+    },
+    "firepole": {
+      "name": "Firepole",
+      "tagline": {
+        "en": "Paste a link. Keep the video.",
+        "es": "Pega un enlace. Quédate con el video."
+      },
+      "blurb": {
+        "en": "A free, open-source video downloader for Windows 10 and 11. It works with YouTube, TikTok, Instagram, X, Facebook, Reddit and every other site yt-dlp supports: pick up to 4K or audio only (MP3), queue several downloads, pause, resume or schedule them. Nothing to install: unzip it and run. Download only videos you have the right to.",
+        "es": "Un descargador de videos gratuito y de código abierto para Windows 10 y 11. Funciona con YouTube, TikTok, Instagram, X, Facebook, Reddit y todos los demás sitios compatibles con yt-dlp: elige hasta 4K o solo el audio (MP3), pon varias descargas en cola, páusalas, reanúdalas o prográmalas. No hay nada que instalar: descomprime y ejecuta. Descarga solo videos sobre los que tengas derecho."
+      },
+      "labels": [
+        "GitHub"
+      ]
     }
   },
-  "docsHash": "e916e14a1565b8ec414b4840c3ab62eae227ddefa8317fe670b7078168cfbad8"
+  "docsHash": "adc4343e9e190148e27e701f07b7f04671cd9dfc14217efe01ff0273402bcd9c"
 }

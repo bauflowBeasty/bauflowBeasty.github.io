@@ -9,6 +9,7 @@ import Cover from './Cover.astro';
 import PlatformBadges from './PlatformBadges.astro';
 import StoreButtons from './StoreButtons.astro';
 import WhereToGet from './WhereToGet.astro';
+import ScreenshotGallery from './ScreenshotGallery.astro';
 import ProjectCatalog from './ProjectCatalog.astro';
 import { PRODUCTS, type Product } from '../data/products';
 import { t, type Lang } from '../data/ui-strings';
@@ -40,6 +41,11 @@ const others = PRODUCTS.filter((p) => p.id !== product.id);
 
     <div class="project-page__content">
       <p class="project-page__blurb">{product.blurb[lang]}</p>
+    </div>
+
+    {product.screenshots?.length && <ScreenshotGallery product={product} lang={lang} />}
+
+    <div class="project-page__content">
       <WhereToGet product={product} lang={lang} />
     </div>
 

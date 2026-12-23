@@ -51,7 +51,7 @@ storeLinks: [
 
 - Mientras `url` sea `null`, el botón aparece como "Coming soon" deshabilitado.
 - `store` tiene que ser una de las tiendas de `src/data/stores.ts`: `unity`, `itch`, `google-play`,
-  `app-store` o `steam`. Para una tienda nueva, añádela ahí (y su logo en `src/components/StoreLogo.astro`).
+  `app-store`, `steam` o `github`. Para una tienda nueva, añádela ahí (y su logo en `src/components/StoreLogo.astro`).
 - `widgetId` hace que salga el widget oficial en «Dónde conseguirlo» (solo Asset Store e itch.io tienen widget;
   el resto salen como botón con su logo):
   - **Asset Store:** el número final de la URL del paquete (`.../packages/slug/393138` → `393138`).
@@ -91,6 +91,8 @@ storeLinks: [
    y define su menú en `src/data/sidebars.ts` bajo el mismo id. Su `index.md` hace de página de proyecto.
 4. **Sin documentación** (por ejemplo una app): no hace falta nada más; se genera sola la página
    `/projects/<id>/` (y `/es/projects/<id>/`) con portada, descripción, «Dónde conseguirlo» y otros proyectos.
+   Opcional: capturas con `screenshots` (`name` y `caption` EN/ES) y sus imágenes en
+   `src/assets/screenshots/<id>/<name>-en.png` y `<name>-es.png`; la primera sale a todo el ancho.
 5. El menú «Proyectos» de la cabecera y el selector de las docs se actualizan solos.
 
 ## Capturas de pantalla

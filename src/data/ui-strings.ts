@@ -67,6 +67,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     'docs.projectSwitch': 'Switch project',
     'ecosystem.includes': 'includes',
     'ecosystem.optional': 'optional',
+    'project.screenshots': 'Screenshots',
   },
   es: {
     skipToContent: 'Saltar al contenido',
@@ -132,6 +133,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     'docs.projectSwitch': 'Cambiar de proyecto',
     'ecosystem.includes': 'incluye',
     'ecosystem.optional': 'opcional',
+    'project.screenshots': 'Capturas',
   },
 };
 

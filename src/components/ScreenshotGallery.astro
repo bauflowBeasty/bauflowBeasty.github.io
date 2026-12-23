@@ -1,0 +1,96 @@
+---
+/**
+ * App screenshots on a generated project page: the first one full width, the
+ * rest in a grid below. Each opens the full-size image (works without JS).
+ */
+import { Image } from 'astro:assets';
+import type { Product } from '../data/products';
+import { getScreenshot } from '../data/screenshots';
+import { t, type Lang } from '../data/ui-strings';
+
+interface Props {
+  product: Product;
+  lang: Lang;
+}
+
+const { product, lang } = Astro.props;
+const shots = (product.screenshots ?? []).map((s) => ({
+  img: getScreenshot(product.id, s.name, lang),
+  caption: s.caption[lang],
+}));
+---
+
+<section class="shots">
+  <h2>{t(lang, 'project.screenshots')}</h2>
+  <div class="shots__grid">
+    {
+      shots.map(({ img, caption }, i) => (
+        <figure>
+          <a href={img.src}>
+            <Image
+              src={img}
+              alt={caption}
+              widths={[480, 800, 1200, img.width]}
+              sizes={i === 0 ? '(max-width: 72rem) 100vw, 72rem' : '(max-width: 700px) 100vw, 36rem'}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .shots {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+
+  .shots h2 {
+    font-size: var(--text-lg);
+  }
+
+  .shots__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figure:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .shots a {
+    display: block;
+  }
+
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 700px) {
+    .shots__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

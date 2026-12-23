@@ -31,6 +31,8 @@ export type Product = {
   storeLinks: StoreLink[];
   /** Route of the product's documentation index; without it, /projects/<id>/ is generated. */
   docsEntry?: string;
+  /** Gallery of the generated page: src/assets/screenshots/<id>/<name>-<lang>.png; the first one is shown largest. */
+  screenshots?: { name: string; caption: Record<Lang, string> }[];
 };
 
 export const PRODUCTS: Product[] = [
@@ -118,6 +120,44 @@ export const PRODUCTS: Product[] = [
       },
     ],
     docsEntry: '/docs/beasty-console/',
+  },
+  {
+    id: 'firepole',
+    name: 'Firepole',
+    version: '0.1.0',
+    tagline: {
+      en: 'Paste a link. Keep the video.',
+      es: 'Pega un enlace. Quédate con el video.',
+    },
+    blurb: {
+      en: 'A free, open-source video downloader for Windows 10 and 11. It works with YouTube, TikTok, Instagram, X, Facebook, Reddit and every other site yt-dlp supports: pick up to 4K or audio only (MP3), queue several downloads, pause, resume or schedule them. Nothing to install: unzip it and run. Download only videos you have the right to.',
+      es: 'Un descargador de videos gratuito y de código abierto para Windows 10 y 11. Funciona con YouTube, TikTok, Instagram, X, Facebook, Reddit y todos los demás sitios compatibles con yt-dlp: elige hasta 4K o solo el audio (MP3), pon varias descargas en cola, páusalas, reanúdalas o prográmalas. No hay nada que instalar: descomprime y ejecuta. Descarga solo videos sobre los que tengas derecho.',
+    },
+    platforms: ['pc'],
+    storeLinks: [{ store: 'github', label: 'GitHub', url: 'https://github.com/bauflowBeasty/firepole' }],
+    screenshots: [
+      {
+        name: 'queue',
+        caption: {
+          en: 'The queue: progress, speed and time left for every video.',
+          es: 'La cola: progreso, velocidad y tiempo restante de cada video.',
+        },
+      },
+      {
+        name: 'finished',
+        caption: {
+          en: 'Finished downloads, one click away from their folder.',
+          es: 'Las descargas terminadas, a un clic de su carpeta.',
+        },
+      },
+      {
+        name: 'settings',
+        caption: {
+          en: 'Settings: download folder, default quality, startup and language.',
+          es: 'Los ajustes: carpeta de descargas, calidad por defecto, inicio e idioma.',
+        },
+      },
+    ],
   },
 ];
 

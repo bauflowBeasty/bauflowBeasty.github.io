@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { page, count } from './helpers.mjs';
+import { PRODUCTS } from '../../src/data/products.ts';
 
 const SAVE_ES = '/es/docs/beasty-save-system/getting-started/save-with-code/';
 
@@ -42,7 +43,7 @@ test('the overview page lists the other projects', () => {
   const block = html.match(/<section class="catalog"[\s\S]*?<\/section>/);
   assert.ok(block, 'no hay catálogo de otros proyectos');
   assert.ok(block[0].includes('Other projects'));
-  assert.equal(count(block[0], /class="project-card[ "]/), 2);
+  assert.equal(count(block[0], /class="project-card[ "]/), PRODUCTS.length - 1);
 });
 
 test('the copy button labels travel with the article', () => {

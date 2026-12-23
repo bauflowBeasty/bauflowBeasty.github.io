@@ -2,11 +2,11 @@
 
 > **Regla:** Leer este archivo ANTES de cualquier búsqueda en el proyecto. Si un cambio agrega, mueve, renombra o elimina archivos/carpetas (o cambia el propósito de algo listado aquí), actualizar este mapa en el mismo turno.
 >
-> Última actualización: 2026-11-01
+> Última actualización: 2026-12-23
 
 ## Qué es este proyecto
 
-Sitio de documentación y portfolio **Beasty Components** (marca de bauflow) hecho con **Astro 5**. Documenta 3 assets de Unity: **Beasty Save System**, **Beasty Visual Novel** y **Beasty Console**. Bilingüe EN/ES (inglés es el idioma canónico; español es traducción humanizada). Se publica en GitHub Pages (`https://bauflowbeasty.github.io`) vía GitHub Actions. Búsqueda con Pagefind (se indexa en el build).
+Sitio de documentación y portfolio **Beasty Components** (marca de bauflow) hecho con **Astro 5**. Documenta 3 assets de Unity: **Beasty Save System**, **Beasty Visual Novel** y **Beasty Console**; además presenta **Firepole** (app de Windows en GitHub, sin docs aquí). Bilingüe EN/ES (inglés es el idioma canónico; español es traducción humanizada). Se publica en GitHub Pages (`https://bauflowbeasty.github.io`) vía GitHub Actions. Búsqueda con Pagefind (se indexa en el build).
 
 ## Comandos
 
@@ -59,8 +59,9 @@ src/
 │   ├── products.ts       → Fuente de verdad de los productos: nombres, descripciones, links de tienda (+ widgetId),
 │   │                       plataformas, destacado (`featured`), docs opcionales. Orden del array = orden del catálogo
 │   ├── platforms.ts      → Plataformas posibles (Unity, Android, iOS, PC) y su orden en los filtros
-│   ├── stores.ts         → Tiendas posibles (Asset Store, itch.io, Google Play, App Store, Steam) y si tienen widget
+│   ├── stores.ts         → Tiendas posibles (Asset Store, itch.io, Google Play, App Store, Steam, GitHub) y si tienen widget
 │   ├── covers.ts         → getCover(id): portada de src/assets/covers/<id>.* (solo Vite)
+│   ├── screenshots.ts    → getScreenshot(id, nombre, idioma): capturas de src/assets/screenshots/ (solo Vite)
 │   ├── sidebars.ts       → Estructura de navegación lateral de las docs (por producto, EN y ES)
 │   └── ui-strings.ts     → Strings de UI traducidos (labels, botones, textos fijos EN/ES); t() y tf() con {variables}
 ├── layouts/
@@ -70,13 +71,14 @@ src/
 │   ├── index.astro           → Portada EN (usa LandingPage.astro)
 │   ├── contact.astro         → Página de contacto EN (usa ContactPage.astro)
 │   ├── docs/[...slug].astro  → Ruta dinámica de todas las docs EN
-│   ├── projects/[id].astro   → Página generada /projects/<id>/ para cada producto SIN docsEntry (hoy ninguno)
+│   ├── projects/[id].astro   → Página generada /projects/<id>/ para cada producto SIN docsEntry (hoy: firepole)
 │   └── es/                   → index.astro + contact.astro + docs/[...slug].astro + projects/[id].astro (equivalentes ES)
 ├── components/
 │   ├── LandingPage.astro     → Portada: HomeIntro → FeaturedProject → ProjectCatalog (filtros) → EcosystemNote — EN/ES
 │   ├── ContactPage.astro     → Página de contacto: formulario de soporte vía Web3Forms — compartida EN/ES
 │   ├── ProjectPage.astro     → Página de proyecto sin docs: cabecera roja (portada, versión, plataformas, tiendas), descripción,
 │   │                           «Dónde conseguirlo» y «Otros proyectos»
+│   ├── ScreenshotGallery.astro → Capturas de la página de proyecto (campo `screenshots` del producto)
 │   ├── Header.astro / Footer.astro → Cabecera: logo · Proyectos · Contacto · búsqueda · idioma · tema. Pie con tagline
 │   ├── ProjectsMenu.astro    → Desplegable «Proyectos» (<details>, funciona sin JS) con miniatura de cada proyecto
 │   ├── SiteSearch.astro      → Búsqueda global Pagefind en un diálogo: Ctrl/⌘ K; carga Pagefind al abrirse por 1.ª vez
@@ -117,7 +119,8 @@ src/
 ├── plugins/rehype-callouts.mjs → En el build: > **Note**/**Nota** → callout--note; **Warning**/**Advertencia**/**Important** → callout--warn
 ├── scripts/juice.ts      → Efectos de puntero: attachTilt (inclinación 3D), attachSpotlight, tiltAngles
 └── assets/               → logo-on-dark.svg, logo-on-light.svg
-    └── covers/           → Portada de cada proyecto: <id del producto>.png
+    ├── covers/           → Portada de cada proyecto: <id del producto>.png
+    └── screenshots/      → Capturas de las páginas de proyecto: <id>/<nombre>-<en|es>.png
 
 public/
 └── docs-images/          → Capturas usadas en las docs, por producto (beasty-save-system/, beasty-visual-novel/, beasty-console/)
